@@ -1,0 +1,126 @@
+
+
+#include <iostream>
+using namespace std;
+
+
+class Shape
+{
+protected:
+    string shapeName;
+    string color;
+
+public:
+
+    
+    Shape()
+    {
+        cout << "Shape Constructor" << endl;
+    }
+
+    void inputShape()
+    {
+        cout << "Enter Shape Name: ";
+        cin >> shapeName;
+
+        cout << "Enter Color: ";
+        cin >> color;
+    }
+
+    void displayShape()
+    {
+        cout << "\nShape Name: " << shapeName << endl;
+        cout << "Color: " << color << endl;
+    }
+
+    void calculateArea()
+    {
+        cout << "Area not defined" << endl;
+    }
+};
+
+class Polygon : public Shape
+{
+protected:
+    int numberOfSides;
+
+public:
+
+    
+    Polygon() : Shape()
+    {
+        cout << "Polygon Constructor" << endl;
+    }
+
+    void inputPolygon()
+    {
+        cout << "Enter Number of Sides: ";
+        cin >> numberOfSides;
+    }
+
+    void displayPolygon()
+    {
+        cout << "Number of Sides: " << numberOfSides << endl;
+    }
+};
+
+
+
+class Rectangle : public Polygon
+{
+private:
+    float length;
+    float width;
+
+public:
+
+    
+    Rectangle() : Polygon()
+    {
+        cout << "Rectangle Constructor" << endl;
+    }
+
+    void inputRectangle()
+    {
+        cout << "Enter Length: ";
+        cin >> length;
+
+        cout << "Enter Width: ";
+        cin >> width;
+    }
+
+    float rectangleArea()
+    {
+        return length * width;
+    }
+
+    void displayRectangle()
+    {
+        cout << "\nRectangle Information" << endl;
+
+        displayShape();
+        displayPolygon();
+
+        cout << "Length: " << length << endl;
+        cout << "Width: " << width << endl;
+
+        cout << "\nArea = " << rectangleArea() << endl;
+    }
+};
+
+
+
+int main()
+{
+    Rectangle r;
+
+    cout << "\nEnter Rectangle Details\n" << endl;
+
+    r.inputShape();
+    r.inputPolygon();
+    r.inputRectangle();
+
+    r.displayRectangle();
+
+    return 0;
+}
