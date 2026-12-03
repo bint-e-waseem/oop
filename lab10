@@ -1,0 +1,153 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+
+class Employee
+{
+private:
+    int employeeID;
+    string employeeName;
+    double monthlySalary;
+
+public:
+
+    
+    Employee()
+    {
+        employeeID = 0;
+        employeeName = "Not Assigned";
+        monthlySalary = 0;
+    }
+
+    
+    Employee(int id, string name, double salary)
+    {
+        employeeID = id;
+        employeeName = name;
+        monthlySalary = salary;
+    }
+
+    
+    void setEmployeeID(int id)
+    {
+        employeeID = id;
+    }
+
+    void setEmployeeName(string name)
+    {
+        employeeName = name;
+    }
+
+    void setMonthlySalary(double salary)
+    {
+        monthlySalary = salary;
+    }
+
+    
+    int getEmployeeID()
+    {
+        return employeeID;
+    }
+
+    string getEmployeeName()
+    {
+        return employeeName;
+    }
+
+    double getMonthlySalary()
+    {
+        return monthlySalary;
+    }
+
+    
+    void displayEmployee()
+    {
+        cout << "Employee ID: " << employeeID << endl;
+        cout << "Employee Name: " << employeeName << endl;
+        cout << "Monthly Salary: " << monthlySalary << endl;
+    }
+};
+
+
+
+class Manager : public Employee
+{
+private:
+    string departmentName;
+    double monthlyBonus;
+
+public:
+
+    
+    Manager() : Employee()
+    {
+        departmentName = "Not Assigned";
+        monthlyBonus = 0;
+    }
+
+    
+    Manager(int id, string name, double salary,
+            string department, double bonus)
+        : Employee(id, name, salary)
+    {
+        departmentName = department;
+        monthlyBonus = bonus;
+    }
+
+    
+    void setDepartmentName(string department)
+    {
+        departmentName = department;
+    }
+
+    void setMonthlyBonus(double bonus)
+    {
+        monthlyBonus = bonus;
+    }
+
+    
+    string getDepartmentName()
+    {
+        return departmentName;
+    }
+
+    double getMonthlyBonus()
+    {
+        return monthlyBonus;
+    }
+
+    
+    void displayManagerIncome()
+    {
+        double totalIncome = getMonthlySalary() + monthlyBonus;
+
+        cout << "Department Name: " << departmentName << endl;
+        cout << "Monthly Bonus: " << monthlyBonus << endl;
+        cout << "Total Monthly Income: " << totalIncome << endl;
+    }
+};
+
+
+
+int main()
+{
+    // Creating Employee Object
+    Employee e1(101, "Ali", 50000);
+
+    cout << "========== Employee Information ==========" << endl;
+    e1.displayEmployee();
+
+
+    // Creating Manager Object
+    Manager m1(102, "Ahmed", 80000, "IT", 20000);
+
+    cout << "\n========== Manager Information ==========" << endl;
+
+    m1.displayEmployee();
+    m1.displayManagerIncome();
+
+
+    return 0;
+}
